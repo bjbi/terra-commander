@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# .NET build output
+body/bin/
+body/obj/
+**/bin/
+**/obj/
+
+# Runtime artifacts
+runs/
+*.log
+*.dsh-transcript.json
