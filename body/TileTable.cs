@@ -1,0 +1,105 @@
+// 由 TerrariaServer(OTAPI) Main.tileSolid / tileSolidTop / tileFrameImportant 反编译自动生成
+// 用于 A* 寻路判断方块是否可通行
+namespace TerrariaBot
+{
+    static class TileTable
+    {
+        public static readonly bool[] Solid = new bool[760];
+        public static readonly bool[] SolidTop = new bool[760];
+        public static readonly bool[] FrameImportant = new bool[7000];
+        // 可站立但官方 tileSolid=false 的特殊物（Sign 告示牌等，玩家可站可挖）
+        public static readonly bool[] Standable = new bool[760];
+        static TileTable()
+        {
+            Solid[0] = true; Solid[1] = true; Solid[2] = true; Solid[6] = true; Solid[7] = true; Solid[8] = true; Solid[9] = true; Solid[10] = true; Solid[19] = true; Solid[22] = true; Solid[23] = true; Solid[25] = true;
+            Solid[30] = true; Solid[37] = true; Solid[38] = true; Solid[39] = true; Solid[40] = true; Solid[41] = true; Solid[43] = true; Solid[44] = true; Solid[45] = true; Solid[46] = true; Solid[47] = true; Solid[48] = true;
+            Solid[53] = true; Solid[54] = true; Solid[56] = true; Solid[57] = true; Solid[58] = true; Solid[59] = true; Solid[60] = true; Solid[63] = true; Solid[64] = true; Solid[65] = true; Solid[66] = true; Solid[67] = true;
+            Solid[68] = true; Solid[70] = true; Solid[75] = true; Solid[76] = true; Solid[107] = true; Solid[108] = true; Solid[109] = true; Solid[111] = true; Solid[112] = true; Solid[116] = true; Solid[117] = true; Solid[118] = true;
+            Solid[119] = true; Solid[120] = true; Solid[121] = true; Solid[122] = true; Solid[123] = true; Solid[127] = true; Solid[130] = true; Solid[137] = true; Solid[138] = true; Solid[140] = true; Solid[145] = true; Solid[146] = true;
+            Solid[147] = true; Solid[148] = true; Solid[150] = true; Solid[151] = true; Solid[152] = true; Solid[153] = true; Solid[154] = true; Solid[155] = true; Solid[156] = true; Solid[157] = true; Solid[158] = true; Solid[159] = true;
+            Solid[160] = true; Solid[161] = true; Solid[162] = true; Solid[163] = true; Solid[164] = true; Solid[166] = true; Solid[167] = true; Solid[168] = true; Solid[169] = true; Solid[170] = true; Solid[175] = true; Solid[176] = true;
+            Solid[177] = true; Solid[179] = true; Solid[180] = true; Solid[181] = true; Solid[182] = true; Solid[183] = true; Solid[188] = true; Solid[189] = true; Solid[190] = true; Solid[191] = true; Solid[192] = true; Solid[193] = true;
+            Solid[194] = true; Solid[195] = true; Solid[196] = true; Solid[197] = true; Solid[198] = true; Solid[199] = true; Solid[200] = true; Solid[202] = true; Solid[203] = true; Solid[204] = true; Solid[206] = true; Solid[208] = true;
+            Solid[211] = true; Solid[221] = true; Solid[222] = true; Solid[223] = true; Solid[224] = true; Solid[225] = true; Solid[226] = true; Solid[229] = true; Solid[230] = true; Solid[232] = true; Solid[234] = true; Solid[235] = true;
+            Solid[239] = true; Solid[248] = true; Solid[249] = true; Solid[250] = true; Solid[251] = true; Solid[252] = true; Solid[253] = true; Solid[272] = true; Solid[273] = true; Solid[274] = true; Solid[284] = true; Solid[311] = true;
+            Solid[312] = true; Solid[313] = true; Solid[315] = true; Solid[321] = true; Solid[322] = true; Solid[325] = true; Solid[326] = true; Solid[327] = true; Solid[328] = true; Solid[329] = true; Solid[345] = true; Solid[346] = true;
+            Solid[347] = true; Solid[348] = true; Solid[350] = true; Solid[357] = true; Solid[367] = true; Solid[368] = true; Solid[369] = true; Solid[370] = true; Solid[371] = true; Solid[379] = true; Solid[380] = true; Solid[381] = true;
+            Solid[383] = true; Solid[384] = true; Solid[385] = true; Solid[387] = true; Solid[388] = true; Solid[396] = true; Solid[397] = true; Solid[398] = true; Solid[399] = true; Solid[400] = true; Solid[401] = true; Solid[402] = true;
+            Solid[403] = true; Solid[404] = true; Solid[407] = true; Solid[408] = true; Solid[409] = true; Solid[415] = true; Solid[416] = true; Solid[417] = true; Solid[418] = true; Solid[421] = true; Solid[422] = true; Solid[426] = true;
+            Solid[427] = true; Solid[430] = true; Solid[431] = true; Solid[432] = true; Solid[433] = true; Solid[434] = true; Solid[446] = true; Solid[447] = true; Solid[448] = true; Solid[458] = true; Solid[459] = true; Solid[460] = true;
+            Solid[472] = true; Solid[473] = true; Solid[474] = true; Solid[476] = true; Solid[477] = true; Solid[478] = true; Solid[479] = true; Solid[481] = true; Solid[482] = true; Solid[483] = true; Solid[484] = true; Solid[492] = true;
+            Solid[495] = true; Solid[496] = true; Solid[498] = true; Solid[500] = true; Solid[501] = true; Solid[502] = true; Solid[503] = true; Solid[507] = true; Solid[508] = true; Solid[512] = true; Solid[513] = true; Solid[514] = true;
+            Solid[515] = true; Solid[516] = true; Solid[517] = true; Solid[534] = true; Solid[535] = true; Solid[536] = true; Solid[537] = true; Solid[539] = true; Solid[540] = true; Solid[541] = true; Solid[546] = true; Solid[557] = true;
+            Solid[562] = true; Solid[563] = true; Solid[566] = true; Solid[618] = true; Solid[625] = true; Solid[626] = true; Solid[627] = true; Solid[628] = true; Solid[633] = true; Solid[635] = true; Solid[641] = true; Solid[659] = true;
+            Solid[661] = true; Solid[662] = true; Solid[664] = true; Solid[666] = true; Solid[667] = true; Solid[668] = true; Solid[669] = true; Solid[670] = true; Solid[671] = true; Solid[672] = true; Solid[673] = true; Solid[674] = true;
+            Solid[675] = true; Solid[676] = true; Solid[677] = true; Solid[678] = true; Solid[679] = true; Solid[680] = true; Solid[681] = true; Solid[682] = true; Solid[683] = true; Solid[684] = true; Solid[685] = true; Solid[686] = true;
+            Solid[687] = true; Solid[688] = true; Solid[689] = true; Solid[690] = true; Solid[691] = true; Solid[692] = true; Solid[708] = true; Solid[711] = true; Solid[712] = true; Solid[713] = true; Solid[714] = true; Solid[715] = true;
+            Solid[716] = true; Solid[717] = true; Solid[718] = true; Solid[719] = true; Solid[722] = true; Solid[726] = true; Solid[734] = true; Solid[735] = true; Solid[736] = true; Solid[737] = true; Solid[738] = true; Solid[739] = true;
+            Solid[740] = true; Solid[741] = true; Solid[742] = true; Solid[743] = true; Solid[744] = true; Solid[745] = true; Solid[746] = true; Solid[747] = true; Solid[748] = true; Solid[749] = true; Solid[750] = true;
+            SolidTop[14] = true; SolidTop[16] = true; SolidTop[18] = true; SolidTop[19] = true; SolidTop[87] = true; SolidTop[88] = true; SolidTop[101] = true; SolidTop[114] = true; SolidTop[134] = true; SolidTop[239] = true; SolidTop[275] = true; SolidTop[276] = true;
+            SolidTop[277] = true; SolidTop[278] = true; SolidTop[279] = true; SolidTop[280] = true; SolidTop[281] = true; SolidTop[285] = true; SolidTop[286] = true; SolidTop[296] = true; SolidTop[297] = true; SolidTop[298] = true; SolidTop[299] = true; SolidTop[309] = true;
+            SolidTop[310] = true; SolidTop[339] = true; SolidTop[358] = true; SolidTop[359] = true; SolidTop[361] = true; SolidTop[362] = true; SolidTop[363] = true; SolidTop[364] = true; SolidTop[376] = true; SolidTop[380] = true; SolidTop[391] = true; SolidTop[392] = true;
+            SolidTop[393] = true; SolidTop[394] = true; SolidTop[405] = true; SolidTop[413] = true; SolidTop[414] = true; SolidTop[427] = true; SolidTop[469] = true; SolidTop[532] = true; SolidTop[533] = true; SolidTop[538] = true; SolidTop[542] = true; SolidTop[544] = true;
+            SolidTop[550] = true; SolidTop[551] = true; SolidTop[553] = true; SolidTop[554] = true; SolidTop[555] = true; SolidTop[556] = true; SolidTop[558] = true; SolidTop[559] = true; SolidTop[582] = true; SolidTop[599] = true; SolidTop[600] = true; SolidTop[601] = true;
+            SolidTop[602] = true; SolidTop[603] = true; SolidTop[604] = true; SolidTop[605] = true; SolidTop[606] = true; SolidTop[607] = true; SolidTop[608] = true; SolidTop[609] = true; SolidTop[610] = true; SolidTop[611] = true; SolidTop[612] = true; SolidTop[619] = true;
+            SolidTop[629] = true; SolidTop[632] = true; SolidTop[640] = true; SolidTop[643] = true; SolidTop[644] = true; SolidTop[645] = true; SolidTop[710] = true;
+            FrameImportant[3] = true; FrameImportant[4] = true; FrameImportant[5] = true; FrameImportant[10] = true; FrameImportant[11] = true; FrameImportant[12] = true; FrameImportant[13] = true; FrameImportant[14] = true; FrameImportant[15] = true; FrameImportant[16] = true; FrameImportant[17] = true; FrameImportant[18] = true;
+            FrameImportant[19] = true; FrameImportant[20] = true; FrameImportant[21] = true; FrameImportant[24] = true; FrameImportant[26] = true; FrameImportant[27] = true; FrameImportant[28] = true; FrameImportant[29] = true; FrameImportant[31] = true; FrameImportant[33] = true; FrameImportant[34] = true; FrameImportant[35] = true;
+            FrameImportant[36] = true; FrameImportant[42] = true; FrameImportant[49] = true; FrameImportant[50] = true; FrameImportant[55] = true; FrameImportant[61] = true; FrameImportant[71] = true; FrameImportant[72] = true; FrameImportant[73] = true; FrameImportant[74] = true; FrameImportant[77] = true; FrameImportant[78] = true;
+            FrameImportant[79] = true; FrameImportant[81] = true; FrameImportant[82] = true; FrameImportant[83] = true; FrameImportant[84] = true; FrameImportant[85] = true; FrameImportant[86] = true; FrameImportant[87] = true; FrameImportant[88] = true; FrameImportant[89] = true; FrameImportant[90] = true; FrameImportant[91] = true;
+            FrameImportant[92] = true; FrameImportant[93] = true; FrameImportant[94] = true; FrameImportant[95] = true; FrameImportant[96] = true; FrameImportant[97] = true; FrameImportant[98] = true; FrameImportant[99] = true; FrameImportant[100] = true; FrameImportant[101] = true; FrameImportant[102] = true; FrameImportant[103] = true;
+            FrameImportant[104] = true; FrameImportant[105] = true; FrameImportant[106] = true; FrameImportant[110] = true; FrameImportant[113] = true; FrameImportant[114] = true; FrameImportant[125] = true; FrameImportant[126] = true; FrameImportant[128] = true; FrameImportant[129] = true; FrameImportant[132] = true; FrameImportant[133] = true;
+            FrameImportant[134] = true; FrameImportant[135] = true; FrameImportant[136] = true; FrameImportant[137] = true; FrameImportant[138] = true; FrameImportant[139] = true; FrameImportant[141] = true; FrameImportant[142] = true; FrameImportant[143] = true; FrameImportant[144] = true; FrameImportant[149] = true; FrameImportant[165] = true;
+            FrameImportant[171] = true; FrameImportant[172] = true; FrameImportant[173] = true; FrameImportant[174] = true; FrameImportant[178] = true; FrameImportant[184] = true; FrameImportant[185] = true; FrameImportant[186] = true; FrameImportant[187] = true; FrameImportant[201] = true; FrameImportant[207] = true; FrameImportant[209] = true;
+            FrameImportant[210] = true; FrameImportant[212] = true; FrameImportant[215] = true; FrameImportant[216] = true; FrameImportant[217] = true; FrameImportant[218] = true; FrameImportant[219] = true; FrameImportant[220] = true; FrameImportant[227] = true; FrameImportant[228] = true; FrameImportant[231] = true; FrameImportant[233] = true;
+            FrameImportant[235] = true; FrameImportant[236] = true; FrameImportant[237] = true; FrameImportant[238] = true; FrameImportant[239] = true; FrameImportant[240] = true; FrameImportant[241] = true; FrameImportant[242] = true; FrameImportant[243] = true; FrameImportant[244] = true; FrameImportant[245] = true; FrameImportant[246] = true;
+            FrameImportant[247] = true; FrameImportant[254] = true; FrameImportant[269] = true; FrameImportant[270] = true; FrameImportant[271] = true; FrameImportant[275] = true; FrameImportant[276] = true; FrameImportant[277] = true; FrameImportant[278] = true; FrameImportant[279] = true; FrameImportant[280] = true; FrameImportant[281] = true;
+            FrameImportant[282] = true; FrameImportant[283] = true; FrameImportant[285] = true; FrameImportant[286] = true; FrameImportant[287] = true; FrameImportant[288] = true; FrameImportant[289] = true; FrameImportant[290] = true; FrameImportant[291] = true; FrameImportant[292] = true; FrameImportant[293] = true; FrameImportant[294] = true;
+            FrameImportant[295] = true; FrameImportant[296] = true; FrameImportant[297] = true; FrameImportant[298] = true; FrameImportant[299] = true; FrameImportant[300] = true; FrameImportant[301] = true; FrameImportant[302] = true; FrameImportant[303] = true; FrameImportant[304] = true; FrameImportant[305] = true; FrameImportant[306] = true;
+            FrameImportant[307] = true; FrameImportant[308] = true; FrameImportant[309] = true; FrameImportant[310] = true; FrameImportant[314] = true; FrameImportant[316] = true; FrameImportant[317] = true; FrameImportant[318] = true; FrameImportant[319] = true; FrameImportant[320] = true; FrameImportant[323] = true; FrameImportant[324] = true;
+            FrameImportant[334] = true; FrameImportant[335] = true; FrameImportant[337] = true; FrameImportant[338] = true; FrameImportant[339] = true; FrameImportant[349] = true; FrameImportant[354] = true; FrameImportant[355] = true; FrameImportant[356] = true; FrameImportant[358] = true; FrameImportant[359] = true; FrameImportant[360] = true;
+            FrameImportant[361] = true; FrameImportant[362] = true; FrameImportant[363] = true; FrameImportant[364] = true; FrameImportant[372] = true; FrameImportant[373] = true; FrameImportant[374] = true; FrameImportant[375] = true; FrameImportant[376] = true; FrameImportant[377] = true; FrameImportant[378] = true; FrameImportant[380] = true;
+            FrameImportant[386] = true; FrameImportant[387] = true; FrameImportant[388] = true; FrameImportant[389] = true; FrameImportant[390] = true; FrameImportant[391] = true; FrameImportant[392] = true; FrameImportant[393] = true; FrameImportant[394] = true; FrameImportant[395] = true; FrameImportant[405] = true; FrameImportant[406] = true;
+            FrameImportant[410] = true; FrameImportant[411] = true; FrameImportant[412] = true; FrameImportant[413] = true; FrameImportant[414] = true; FrameImportant[419] = true; FrameImportant[420] = true; FrameImportant[423] = true; FrameImportant[424] = true; FrameImportant[425] = true; FrameImportant[427] = true; FrameImportant[428] = true;
+            FrameImportant[429] = true; FrameImportant[440] = true; FrameImportant[441] = true; FrameImportant[442] = true; FrameImportant[443] = true; FrameImportant[444] = true; FrameImportant[445] = true; FrameImportant[452] = true; FrameImportant[453] = true; FrameImportant[454] = true; FrameImportant[455] = true; FrameImportant[456] = true;
+            FrameImportant[457] = true; FrameImportant[461] = true; FrameImportant[462] = true; FrameImportant[463] = true; FrameImportant[464] = true; FrameImportant[465] = true; FrameImportant[466] = true; FrameImportant[467] = true; FrameImportant[468] = true; FrameImportant[469] = true; FrameImportant[470] = true; FrameImportant[471] = true;
+            FrameImportant[475] = true; FrameImportant[476] = true; FrameImportant[480] = true; FrameImportant[484] = true; FrameImportant[485] = true; FrameImportant[486] = true; FrameImportant[487] = true; FrameImportant[488] = true; FrameImportant[489] = true; FrameImportant[490] = true; FrameImportant[491] = true; FrameImportant[493] = true;
+            FrameImportant[494] = true; FrameImportant[497] = true; FrameImportant[499] = true; FrameImportant[505] = true; FrameImportant[506] = true; FrameImportant[509] = true; FrameImportant[510] = true; FrameImportant[511] = true; FrameImportant[518] = true; FrameImportant[519] = true; FrameImportant[520] = true; FrameImportant[521] = true;
+            FrameImportant[522] = true; FrameImportant[523] = true; FrameImportant[524] = true; FrameImportant[525] = true; FrameImportant[526] = true; FrameImportant[527] = true; FrameImportant[529] = true; FrameImportant[530] = true; FrameImportant[531] = true; FrameImportant[532] = true; FrameImportant[533] = true; FrameImportant[538] = true;
+            FrameImportant[542] = true; FrameImportant[543] = true; FrameImportant[544] = true; FrameImportant[545] = true; FrameImportant[547] = true; FrameImportant[548] = true; FrameImportant[549] = true; FrameImportant[550] = true; FrameImportant[551] = true; FrameImportant[552] = true; FrameImportant[553] = true; FrameImportant[554] = true;
+            FrameImportant[555] = true; FrameImportant[556] = true; FrameImportant[558] = true; FrameImportant[559] = true; FrameImportant[560] = true; FrameImportant[564] = true; FrameImportant[565] = true; FrameImportant[567] = true; FrameImportant[568] = true; FrameImportant[569] = true; FrameImportant[570] = true; FrameImportant[571] = true;
+            FrameImportant[572] = true; FrameImportant[573] = true; FrameImportant[579] = true; FrameImportant[580] = true; FrameImportant[581] = true; FrameImportant[582] = true; FrameImportant[583] = true; FrameImportant[584] = true; FrameImportant[585] = true; FrameImportant[586] = true; FrameImportant[587] = true; FrameImportant[588] = true;
+            FrameImportant[589] = true; FrameImportant[590] = true; FrameImportant[591] = true; FrameImportant[592] = true; FrameImportant[593] = true; FrameImportant[594] = true; FrameImportant[595] = true; FrameImportant[596] = true; FrameImportant[597] = true; FrameImportant[598] = true; FrameImportant[599] = true; FrameImportant[600] = true;
+            FrameImportant[601] = true; FrameImportant[602] = true; FrameImportant[603] = true; FrameImportant[604] = true; FrameImportant[605] = true; FrameImportant[606] = true; FrameImportant[607] = true; FrameImportant[608] = true; FrameImportant[609] = true; FrameImportant[610] = true; FrameImportant[611] = true; FrameImportant[612] = true;
+            FrameImportant[613] = true; FrameImportant[614] = true; FrameImportant[615] = true; FrameImportant[616] = true; FrameImportant[617] = true; FrameImportant[619] = true; FrameImportant[620] = true; FrameImportant[621] = true; FrameImportant[622] = true; FrameImportant[623] = true; FrameImportant[624] = true; FrameImportant[629] = true;
+            FrameImportant[630] = true; FrameImportant[631] = true; FrameImportant[632] = true; FrameImportant[634] = true; FrameImportant[637] = true; FrameImportant[639] = true; FrameImportant[640] = true; FrameImportant[642] = true; FrameImportant[643] = true; FrameImportant[644] = true; FrameImportant[645] = true; FrameImportant[646] = true;
+            FrameImportant[653] = true; FrameImportant[654] = true; FrameImportant[656] = true; FrameImportant[657] = true; FrameImportant[658] = true; FrameImportant[660] = true; FrameImportant[663] = true; FrameImportant[664] = true; FrameImportant[665] = true; FrameImportant[695] = true; FrameImportant[696] = true; FrameImportant[698] = true;
+            FrameImportant[699] = true; FrameImportant[700] = true; FrameImportant[701] = true; FrameImportant[702] = true; FrameImportant[703] = true; FrameImportant[704] = true; FrameImportant[705] = true; FrameImportant[707] = true; FrameImportant[709] = true; FrameImportant[710] = true; FrameImportant[711] = true; FrameImportant[712] = true;
+            FrameImportant[713] = true; FrameImportant[714] = true; FrameImportant[715] = true; FrameImportant[716] = true; FrameImportant[720] = true; FrameImportant[721] = true; FrameImportant[723] = true; FrameImportant[724] = true; FrameImportant[725] = true; FrameImportant[726] = true;             FrameImportant[733] = true; FrameImportant[751] = true;
+            FrameImportant[752] = true;
+            // ★ 727-732 未标记为 frameImportant 是"正确"的（已对照本地反编译源码
+            //   decompiled-src/OTAPI/Terraria/Main.cs 的 tileFrameImportant 逐项核对，700-752 区间与官方 1.4.5 零偏差）：
+            //   726=NoirMonolith(电影放映机, frameImportant ✓)、727-732=暗淡团队块(TeamBlock*Variant,
+            //   普通方块, 非 frameImportant)、733=RadioThingMonolith(收音机, frameImportant ✓)。
+            //   新增版本 tile 时须与官方 tileFrameImportant 表同步核对，否则区块解析会错位。
+            // 可站立特殊物：Sign(55/85/425/573 告示牌) —— 官方 tileSolid=false 但玩家能站在上面、能挖掉
+            Standable[55] = true; Standable[85] = true; Standable[425] = true; Standable[573] = true;
+        }
+        // 该 tile 是否阻挡行走（固体且非平台）
+        public static bool IsBlocking(ushort type)
+        {
+            if (type >= Solid.Length) return true;
+            return Solid[type] && !SolidTop[type];
+        }
+        // 是否平台类（SolidTop：可站不挡移动，木平台 19 等）
+        public static bool IsPlatform(ushort type)
+        {
+            return type < SolidTop.Length && SolidTop[type];
+        }
+        // 是否可站立特殊物（Sign 等）
+        public static bool IsStandable(ushort type)
+        {
+            return type < Standable.Length && Standable[type];
+        }
+    }
+}

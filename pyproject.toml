@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terra-commander"
+version = "0.1.0"
+description = "LLM commander + headless Terraria protocol bot body"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "bjbi"}]
+keywords = ["terraria", "llm", "agent", "protocol-bot", "tool-calling"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = []
+
+[project.optional-dependencies]
+tls = ["certifi>=2023.7.22"]
+
+[project.scripts]
+terra-commander = "terra_commander.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+terra_commander = ["py.typed"]
